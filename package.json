@@ -1,0 +1,13 @@
+{
+  "name": "daily-gym-workout",
+  "version": "1.0.0",
+  "description": "Daily gym workout application with proper position images",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": ["gym", "workout", "fitness", "exercise"],
+  "author": "Your Name",
+  "license": "MIT"
+}

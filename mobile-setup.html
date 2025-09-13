@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Setup Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1, h2 {
+            color: #fff;
+            text-align: center;
+        }
+        .method {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4299e1;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 8px 0;
+        }
+        .step-number {
+            background: #4299e1;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .highlight {
+            background: rgba(66, 153, 225, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #4299e1;
+        }
+        .button {
+            background: #4299e1;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            background: #3182ce;
+        }
+        .recommended {
+            border: 2px solid #48bb78;
+            background: rgba(72, 187, 120, 0.2);
+        }
+        .recommended::before {
+            content: "⭐ RECOMMENDED";
+            color: #48bb78;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Get Your Workout App on Android</h1>
+        
+        <div class="highlight">
+            <h2>🎯 Quick Start</h2>
+            <p><strong>Easiest Method:</strong> Upload to Netlify (free) and get instant access from your phone!</p>
+        </div>
+
+        <div class="method recommended">
+            <h2>🌐 Method 1: Free Hosting (RECOMMENDED)</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                Go to <a href="https://netlify.com" target="_blank" style="color: #4299e1;">netlify.com</a>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Sign up for free (use Google/GitHub)
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Drag your entire project folder to the deploy area
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                Get instant URL (like: your-app.netlify.app)
+            </div>
+            <div class="step">
+                <span class="step-number">5</span>
+                Open URL on your phone → Install as PWA!
+            </div>
+            
+            <div class="highlight">
+                <strong>Benefits:</strong> Free forever, HTTPS enabled, instant access from anywhere!
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>📁 Method 2: USB Transfer</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                Connect phone to laptop with USB cable
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Enable "File Transfer" on phone
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Copy all files to phone's Downloads folder
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                Open index.html in Chrome on phone
+            </div>
+            <div class="step">
+                <span class="step-number">5</span>
+                Install as PWA when prompted
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>☁️ Method 3: Cloud Storage</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                Upload all files to Google Drive/Dropbox
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Download files on your phone
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Open index.html in Chrome
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                Install as PWA
+            </div>
+        </div>
+
+        <div class="method">
+            <h2>📧 Method 4: Email Transfer</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                Zip all files into one folder
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Email the zip to yourself
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Download on phone from email
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                Extract files using file manager
+            </div>
+            <div class="step">
+                <span class="step-number">5</span>
+                Open index.html in Chrome
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h2>📱 On Your Android Phone:</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                Open the app in Chrome browser
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                Look for "Install App" button (bottom right)
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                Tap "Install" when prompted
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                App will be added to your home screen
+            </div>
+            <div class="step">
+                <span class="step-number">5</span>
+                Launch like any other app!
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="button">🏋️ Open Workout App</a>
+            <a href="https://netlify.com" target="_blank" class="button">🚀 Deploy to Netlify</a>
+        </div>
+
+        <div class="highlight">
+            <h2>✨ PWA Features You'll Get:</h2>
+            <ul>
+                <li>📱 Native app experience</li>
+                <li>🚀 Works offline</li>
+                <li>⚡ Fast loading</li>
+                <li>💾 Local progress tracking</li>
+                <li>📱 Full screen mode</li>
+                <li>🔄 Auto-updates</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

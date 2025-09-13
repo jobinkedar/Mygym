@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Daily Gym Workout</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Gym Workout">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=180&h=180&fit=crop&q=80">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=152&h=152&fit=crop&q=80">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=180&h=180&fit=crop&q=80">
+    <link rel="apple-touch-icon" sizes="167x167" href="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=167&h=167&fit=crop&q=80">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1><i class="fas fa-dumbbell"></i> Daily Gym Workout</h1>
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="calendar-section">
+                <div class="month-navigation">
+                    <button id="prev-month" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="current-month"></h2>
+                    <button id="next-month" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar" id="calendar"></div>
+            </div>
+
+            <div class="workout-section">
+                <div class="workout-header">
+                    <h3>Today's Workout</h3>
+                    <div class="workout-stats">
+                        <span class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="workout-duration">45 min</span>
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-fire"></i>
+                            <span id="calories-burned">300 cal</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="body-parts" id="body-parts"></div>
+            </div>
+        </main>
+
+        <div class="exercise-modal" id="exercise-modal">
+            <div class="modal-content">
+                <span class="close" id="close-modal">&times;</span>
+                <div class="exercise-details" id="exercise-details"></div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h3>Progress Tracking</h3>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <span class="stat-number" id="workouts-completed">0</span>
+                    <span class="stat-label">Workouts Completed</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-trophy"></i>
+                    <span class="stat-number" id="streak-days">0</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="stat-number" id="total-exercises">0</span>
+                    <span class="stat-label">Total Exercises</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="workout-data.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- PWA Registration -->
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+        
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installBtn = document.createElement('button');
+            installBtn.innerHTML = '<i class="fas fa-download"></i> Install App';
+            installBtn.className = 'install-btn';
+            installBtn.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #4299e1;
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 25px;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+                z-index: 1000;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            `;
+            
+            installBtn.addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    installBtn.remove();
+                });
+            });
+            
+            document.body.appendChild(installBtn);
+        });
+        
+        // Track app installation
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('App was installed');
+        });
+    </script>
+</body>
+</html>
